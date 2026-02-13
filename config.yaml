@@ -1,0 +1,36 @@
+# ============================================
+# Devis-Agent - Configuration
+# ============================================
+# Ce fichier contient les parametres non-secrets.
+# Les cles API sont dans .env
+
+# --- Informations entreprise (utilisees dans les propositions) ---
+company:
+  name: "Votre Entreprise"
+  tagline: "Solutions digitales sur mesure"
+  address: "123 Rue de Paris, 75001 Paris"
+  phone: "+33 1 23 45 67 89"
+  email: "contact@votre-entreprise.fr"
+  website: "https://votre-entreprise.fr"
+  siret: "123 456 789 00012"
+
+# --- Comportement de l'agent ---
+agent:
+  check_interval_seconds: 60       # Frequence de verification Gmail (secondes)
+  max_emails_per_cycle: 10         # Max emails traites par cycle
+  language: "fr"                   # Langue des propositions (fr/en)
+  currency: "EUR"
+  confidence_threshold: 0.7        # Seuil de confiance pour la detection de devis
+
+# --- Generation PDF ---
+pdf:
+  page_size: "A4"
+  margin: "2cm"
+  primary_color: "#2563EB"
+  accent_color: "#1E40AF"
+
+# --- Parametres des propositions ---
+proposal:
+  validity_days: 30                # "Ce devis est valable 30 jours"
+  payment_terms: "30% a la signature, 70% a la livraison"
+  default_margin_percent: 35       # Marge sur les couts estimes

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    /* ── Reset & Base ──────────────────────────── */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    @page {
+      size: {{ pdf.get('page_size', 'A4') }};
+      margin: {{ pdf.get('margin', '2cm') }};
+
+      @bottom-center {
+        content: "Page " counter(page) " / " counter(pages);
+        font-size: 9px;
+        color: #9CA3AF;
+      }
+    }
+
+    body {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.6;
+      color: #1F2937;
+    }
+
+    /* ── Header Entreprise ─────────────────────── */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 3px solid {{ pdf.get('primary_color', '#2563EB') }};
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+
+    .company-name {
+      font-size: 22pt;
+      font-weight: 700;
+      color: {{ pdf.get('primary_color', '#2563EB') }};
+      margin-bottom: 4px;
+    }
+
+    .company-tagline {
+      font-size: 10pt;
+      color: #6B7280;
+      font-style: italic;
+    }
+
+    .company-contact {
+      text-align: right;
+      font-size: 9pt;
+      color: #6B7280;
+      line-height: 1.8;
+    }
+
+    /* ── Titre Proposition ─────────────────────── */
+    .proposal-title {
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    .proposal-title h1 {
+      font-size: 18pt;
+      color: {{ pdf.get('primary_color', '#2563EB') }};
+      margin-bottom: 8px;
+    }
+
+    .proposal-meta {
+      font-size: 10pt;
+      color: #6B7280;
+    }
+
+    .proposal-meta span {
+      margin: 0 10px;
+    }
+
+    /* ── Bloc Client ───────────────────────────── */
+    .client-block {
+      background: #F3F4F6;
+      border-left: 4px solid {{ pdf.get('primary_color', '#2563EB') }};
+      padding: 15px 20px;
+      margin: 25px 0;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .client-block h3 {
+      font-size: 11pt;
+      color: {{ pdf.get('accent_color', '#1E40AF') }};
+      margin-bottom: 6px;
+    }
+
+    .client-block p {
+      font-size: 10pt;
+      margin: 2px 0;
+    }
+
+    /* ── Sections ──────────────────────────────── */
+    .section {
+      margin: 25px 0;
+      page-break-inside: avoid;
+    }
+
+    .section h2 {
+      font-size: 14pt;
+      color: {{ pdf.get('primary_color', '#2563EB') }};
+      border-bottom: 1px solid #E5E7EB;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .section-content {
+      font-size: 10.5pt;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+
+    /* ── Tableau de Prix ───────────────────────── */
+    .pricing-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+
+    .pricing-table th {
+      background: {{ pdf.get('primary_color', '#2563EB') }};
+      color: white;
+      padding: 10px 15px;
+      text-align: left;
+      font-size: 10pt;
+    }
+
+    .pricing-table th:last-child {
+      text-align: right;
+    }
+
+    .pricing-table td {
+      padding: 8px 15px;
+      border-bottom: 1px solid #E5E7EB;
+      font-size: 10pt;
+    }
+
+    .pricing-table td:last-child {
+      text-align: right;
+      font-weight: 500;
+    }
+
+    .pricing-table tr:nth-child(even) {
+      background: #F9FAFB;
+    }
+
+    .pricing-total {
+      background: {{ pdf.get('accent_color', '#1E40AF') }} !important;
+      color: white !important;
+      font-weight: 700 !important;
+      font-size: 12pt !important;
+    }
+
+    .pricing-total td {
+      border: none !important;
+      padding: 12px 15px !important;
+      color: white !important;
+      font-weight: 700 !important;
+    }
+
+    /* ── Footer ────────────────────────────────── */
+    .footer {
+      margin-top: 40px;
+      padding-top: 15px;
+      border-top: 1px solid #E5E7EB;
+      font-size: 8pt;
+      color: #9CA3AF;
+      text-align: center;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Header Entreprise ── -->
+  <div class="header">
+    <div>
+      <div class="company-name">{{ company.get('name', '') }}</div>
+      <div class="company-tagline">{{ company.get('tagline', '') }}</div>
+    </div>
+    <div class="company-contact">
+      {{ company.get('address', '') }}<br>
+      {{ company.get('phone', '') }}<br>
+      {{ company.get('email', '') }}<br>
+      {{ company.get('website', '') }}
+    </div>
+  </div>
+
+  <!-- ── Titre ── -->
+  <div class="proposal-title">
+    <h1>Proposition Commerciale</h1>
+    <div class="proposal-meta">
+      <span>Ref : {{ proposal.reference }}</span>
+      <span>|</span>
+      <span>Date : {{ proposal.date.strftime('%d/%m/%Y') }}</span>
+      <span>|</span>
+      <span>Validite : {{ proposal.validity_date.strftime('%d/%m/%Y') }}</span>
+    </div>
+  </div>
+
+  <!-- ── Projet ── -->
+  <div style="text-align: center; margin: 10px 0 25px;">
+    <strong style="font-size: 13pt; color: {{ pdf.get('accent_color', '#1E40AF') }};">
+      {{ proposal.project_title }}
+    </strong>
+  </div>
+
+  <!-- ── Bloc Client ── -->
+  <div class="client-block">
+    <h3>Client</h3>
+    <p><strong>{{ proposal.client_name }}</strong></p>
+    {% if proposal.client_company %}
+    <p>{{ proposal.client_company }}</p>
+    {% endif %}
+    <p>{{ proposal.client_email }}</p>
+  </div>
+
+  <!-- ── Sections Dynamiques ── -->
+  {% for section in proposal.sections %}
+  <div class="section">
+    <h2>{{ section.title }}</h2>
+    <div class="section-content">{{ section.content }}</div>
+  </div>
+  {% endfor %}
+
+  <!-- ── Tableau de Tarification ── -->
+  {% if proposal.pricing_breakdown %}
+  <div class="section">
+    <h2>Detail de l'Investissement</h2>
+    <table class="pricing-table">
+      <thead>
+        <tr>
+          <th>Poste</th>
+          <th>Montant ({{ proposal.currency }})</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in proposal.pricing_breakdown %}
+        <tr>
+          <td>{{ item.item }}</td>
+          <td>{{ "{:,.0f}".format(item.price).replace(",", " ") }} {{ proposal.currency }}</td>
+        </tr>
+        {% endfor %}
+        <tr class="pricing-total">
+          <td>TOTAL</td>
+          <td>{{ proposal.formatted_price }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  <!-- ── Delais ── -->
+  {% if proposal.timeline_estimate %}
+  <div class="section">
+    <h2>Delai de Realisation</h2>
+    <div class="section-content">{{ proposal.timeline_estimate }}</div>
+  </div>
+  {% endif %}
+
+  <!-- ── Footer Legal ── -->
+  <div class="footer">
+    {{ company.get('name', '') }} — SIRET : {{ company.get('siret', '') }}<br>
+    {{ company.get('address', '') }} — {{ company.get('phone', '') }}<br>
+    Ce devis est valable jusqu'au {{ proposal.validity_date.strftime('%d/%m/%Y') }}.
+    Conditions de paiement : {{ proposal.payment_terms }}.
+  </div>
+
+</body>
+</html>
